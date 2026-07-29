@@ -63,9 +63,13 @@ class AuthController extends Controller
 
     public function profile(Request $request): JsonResponse
     {
-        // Return the currently authenticated user
+        $user = $request->user();
+
         return response()->json([
-            'user' => $request->user(),
+            'user' => $user,
+            // Extract just the names into an array for easy React checking
+            'roles' => $user->getRoleNames(),
+            'permissions' => $user->getAllPermissions()->pluck('name'),
         ]);
     }
 }

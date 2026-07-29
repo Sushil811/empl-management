@@ -1,16 +1,20 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 import { useContext } from 'react';
+
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import Employees from './pages/Employees';
 
-// Protected Route Wrapper
 const ProtectedRoute = ({ children }) => {
     const { user, loading } = useContext(AuthContext);
-    
+
     if (loading) return <div>Loading...</div>;
-    if (!user) return <Navigate to="/login" />;
-    
+
+    if (!user) {
+        return <Navigate to="/login" />;
+    }
+
     return children;
 };
 
@@ -19,16 +23,32 @@ export default function App() {
         <AuthProvider>
             <BrowserRouter>
                 <Routes>
+
                     <Route path="/login" element={<Login />} />
-                    <Route 
-                        path="/dashboard" 
+
+                    <Route
+                        path="/dashboard"
                         element={
                             <ProtectedRoute>
                                 <Dashboard />
                             </ProtectedRoute>
-                        } 
+                        }
                     />
-                    <Route path="*" element={<Navigate to="/login" />} />
+
+                    <Route
+                        path="/employees"
+                        element={
+                            <ProtectedRoute>
+                                <Employees />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="*"
+                        element={<Navigate to="/login" />}
+                    />
+
                 </Routes>
             </BrowserRouter>
         </AuthProvider>
